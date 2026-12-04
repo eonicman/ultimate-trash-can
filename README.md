@@ -68,11 +68,15 @@ limits when macOS may run in a virtual machine, and you are responsible for foll
 ## Cautions: Safari, iCloud and Apple ID
 This is what we saw on our own virtual Mac (macOS Sequoia 15.8.3). Read it before you sign in to anything.
 
-**Safari**
-- After Safari updated to 27.2, it quit at launch ("Code Signature Invalid") in every user account.
-  We do not know the cause and have not fixed it. Another browser (we use DuckDuckGo) works.
-- Before any update: set Software Update to not install automatically, shut the VM down, and copy its whole
-  folder (`~/.local/share/reims-ctl/vms/<name>`). We found no way to undo the Safari update in place.
+**Safari: avoid the Safari 27 update**
+- After our virtual Mac updated to Safari 27.2, Safari quit at launch ("Code Signature Invalid") in every
+  user account. We do not know the cause and have not fixed it. We have only seen 27.2 on macOS 15.8.3;
+  treat any Safari 27 update as unsafe until someone reports otherwise.
+- Right after installing macOS: System Settings > General > Software Update, open the automatic updates
+  settings and turn off the options that **install** updates. Do not install Safari 27 when it is offered.
+- Before any update, shut the VM down and copy its whole folder (`~/.local/share/reims-ctl/vms/<name>`).
+  We found no way to undo the Safari update in place.
+- If Safari already will not open, use another browser (we use DuckDuckGo).
 
 **iCloud and Apple ID**
 - **Do not start with your main Apple ID.** The VM presents a generated Mac identity. Apple may ask for extra

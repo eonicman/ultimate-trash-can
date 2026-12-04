@@ -163,7 +163,8 @@ create)
   reims-ctl create "$name" --macos "$macos" --cpus "$cpus" --memory "$memory" --disk-size "$disk"
   boot_fix || die "VM made, but the boot fix failed. Run: $0 fix $name"
   say; say "Ready. Start it with: $0 start $name"
-  say "In macOS Recovery: Disk Utility > erase the big blank disk (APFS), then Install. Allow a few hours.";;
+  say "In macOS Recovery: Disk Utility > erase the big blank disk (APFS), then Install. Allow a few hours."
+  say "CAUTION: do not sign in with your main Apple ID, and back up the VM before Safari updates. See README.md.";;
 fix)
   need_ctl; boot_fix;;
 start)

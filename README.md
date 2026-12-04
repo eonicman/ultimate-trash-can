@@ -1,4 +1,10 @@
-# Ultimate Trash Can scripts (BETA, not yet published)
+# Ultimate Trash Can scripts (BETA)
+
+By [Built by Bots](https://builtbybots.show). MIT licence. **Beta testers wanted:** a full install on a
+clean machine has not been proven yet (see "What has been tested"). Back up first.
+
+    git clone https://github.com/eonicman/ultimate-trash-can
+    cd ultimate-trash-can
 
 For the 2013 Mac Pro (MacPro6,1). Stage 1 gets it running the latest CachyOS.
 Stage 2 makes a hardware-aware virtual Mac. Later stages (not written yet): Android, Amiga and Windows.
@@ -58,6 +64,27 @@ What "hardware-aware" means here:
 
 macOS comes straight from Apple; nothing of Apple's is included. Read Apple's macOS licence first: it
 limits when macOS may run in a virtual machine, and you are responsible for following it.
+
+## Cautions: Safari, iCloud and Apple ID
+This is what we saw on our own virtual Mac (macOS Sequoia 15.8.3). Read it before you sign in to anything.
+
+**Safari**
+- After Safari updated to 27.2, it quit at launch ("Code Signature Invalid") in every user account.
+  We do not know the cause and have not fixed it. Another browser (we use DuckDuckGo) works.
+- Before any update: set Software Update to not install automatically, shut the VM down, and copy its whole
+  folder (`~/.local/share/reims-ctl/vms/<name>`). We found no way to undo the Safari update in place.
+
+**iCloud and Apple ID**
+- **Do not start with your main Apple ID.** The VM presents a generated Mac identity. Apple may ask for extra
+  verification, flag the sign-in, or limit the account. We cannot promise it will not.
+- Signing in to iCloud, including password sync, did work for us. That is not a guarantee for you.
+- We have not confirmed that iMessage or FaceTime work. Apple may reject a virtual Mac's identity.
+- Whatever you sync (passwords, documents, photos) ends up in the VM's disk file on your Linux system.
+  Treat that file, and its backups, as private. Never attach it to a bug report.
+
+**Screen**
+- A black VM window is often just the guest's display asleep: press Shift. Once we got a black screen at the
+  login window that needed a restart of the VM.
 
 ## Tell us how it went
     ./macos/trashcan-mac.sh report
